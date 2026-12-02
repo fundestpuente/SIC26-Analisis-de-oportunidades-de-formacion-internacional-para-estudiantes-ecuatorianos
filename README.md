@@ -1,126 +1,112 @@
 # EduConnection
-**Análisis de oportunidades de formación internacional para estudiantes ecuatorianos**
 
-**Curso:** Samsung Innovation Campus – Módulo de Python (Ecuador 2026)
-**Sección:** EC - A
+Proyecto final del Módulo Python · Samsung Innovation Campus 2025 · Aula EC-A
 
----
+EduConnection es una herramienta en Python que ayuda a un estudiante ecuatoriano a encontrar las oportunidades de estudio en el extranjero que de verdad puede aprovechar.
 
-## 👥 Integrantes del Grupo
-- Danny Tiupul (líder)
-- Luis Ayala
-- Roberto Barrera
-- Josue Vargas
-- Jose Vallejos
+## Planteamiento
 
----
+Cada vez que buscábamos becas o programas para estudiar afuera nos pasaba lo mismo. Información hay de sobra, pero está repartida en decenas de páginas, casi todo en inglés, y casi nunca dice cuánto cuesta en realidad. Mucha gente se cansa de buscar y termina sin postular a nada.
 
-## 📝 Descripción del Proyecto
+Según la UNESCO, apenas el 3,4 % de los universitarios ecuatorianos estudia en el extranjero (2023). Por eso quisimos responder con datos tres preguntas: qué opciones existen, cuáles son realmente accesibles y cuánto cuestan.
 
-### Planteamiento del problema
-Los estudiantes universitarios en Ecuador que buscan oportunidades de formación internacional (becas, intercambios académicos, cursos, programas de investigación y capacitaciones) tienen dificultades para encontrar, organizar y comparar la información disponible. Estas oportunidades están dispersas en distintas páginas web, instituciones y plataformas, lo que complica conocer sus requisitos, costos, idiomas, modalidades y fechas límite de postulación. Además, no existe un diagnóstico consolidado que indique qué tipo de formación predomina, qué proporción ofrece financiamiento completo y cuánto pesa el idioma como filtro de acceso.
+## Objetivos
 
-### Propuesta
-Como proyecto del Módulo de Python se desarrolla un prototipo de análisis estadístico sobre un catálogo recopilado de oportunidades educativas internacionales disponibles para estudiantes ecuatorianos. La información se limpia, se procesa y se analiza para caracterizar la oferta según su tipo, región, idioma, modalidad, financiamiento y calendario de cierre.
+**General:** crear en Python una herramienta que muestre a cada estudiante las oportunidades internacionales que de verdad puede aprovechar.
 
-### Objetivo general
-Analizar un catálogo verificado de oportunidades de formación internacional para caracterizar la oferta disponible para estudiantes ecuatorianos y orientar sus estrategias de postulación y preparación.
+**Específicos:**
 
-### Objetivos específicos
-1. Recopilar y unificar en un solo dataset oportunidades de Europa, América y otras regiones, citando la fuente oficial de cada registro.
-2. Limpiar y estandarizar los datos (categorías, idiomas, fechas y tipos de financiamiento) con `pandas`.
-3. Aplicar estadística descriptiva, principalmente sobre variables categóricas y variables derivadas, para identificar qué tipos de oportunidad, idiomas y modalidades predominan.
-4. Visualizar los resultados con gráficos que faciliten la comparación entre regiones, financiamiento y fechas de cierre.
-5. Permitir filtrar oportunidades por país, idioma, tipo o modalidad según el perfil del estudiante.
+1. Integrar fuentes oficiales en una sola base de datos.
+2. Limpiar y transformar los datos para poder comparar costos, idiomas y plazos.
+3. Analizar con estadística descriptiva la oferta de programas y el acceso a becas públicas en Ecuador.
+4. Construir la Brújula, un filtro que entrega una lista corta según el perfil del estudiante.
 
-### Variables del dataset
-| Variable | Descripción |
-|---|---|
-| `id` | Identificador único |
-| `nombre` | Nombre de la oportunidad |
-| `institucion` | Institución u organismo que la ofrece |
-| `tipo` | Beca, intercambio, curso, investigación, capacitación, etc. |
-| `pais_o_alcance` | País o región |
-| `modalidad` | Presencial, virtual o híbrida |
-| `idioma` | Idioma requerido |
-| `requisitos` | Requisitos principales |
-| `costo_o_beneficio` | Financiamiento total, parcial o pagado |
-| `fecha_cierre` | Fecha límite de postulación |
-| `estado_convocatoria` | Abierta, cerrada o recurrente |
-| `enlace_oficial` | Fuente oficial |
-| `fecha_consulta` | Fecha en que se verificó la información |
+## Herramientas
 
----
+- Python 3, en Jupyter Notebook y Google Colab
+- pandas, para cargar, limpiar, unir y agrupar los datos
+- NumPy, para cálculos y condiciones
+- Matplotlib y Seaborn, para los gráficos
+- scikit-learn (`MinMaxScaler`), para el índice de accesibilidad
+- Git y GitHub, para el control de versiones
 
-## 📊 Resultados
-<!-- Completar con los hallazgos reales del notebook (main.ipynb) -->
-- Distribución de oportunidades por tipo: _pendiente_
-- Porcentaje con financiamiento total vs. parcial vs. pagado: _pendiente_
-- Idiomas predominantes: _pendiente_
-- Regiones con más oferta: _pendiente_
-- Meses con más cierres de convocatoria: _pendiente_
+## Datos
 
-Los gráficos generados se guardan en la carpeta `graphs/`.
+| Archivo | De dónde viene | Registros |
+|---|---|---:|
+| `catalogo_europa.csv` | Catálogos oficiales del DAAD (Alemania) y Campus France (Francia) | 3.819 |
+| `catalogo_tecnologia.csv` | Programas de tecnología del mismo catálogo | 411 |
+| `convocatorias_ec.csv` | Convocatorias con financiamiento revisadas en sus sitios oficiales (Erasmus Mundus, CERN, UOC y MINEDEC, AUIP, entre otras) | 9 |
+| `base_anonim_becas.csv` | Becarios de SENESCYT, Datos Abiertos Ecuador (2001-2022) | 53.325 |
 
----
+Los datos originales están en `data/raw/` y no se modifican. En [`data/README.md`](data/README.md) se explica cada tabla y sus columnas.
 
-## ⚙️ Instrucciones de Instalación y Ejecución
+## Qué hicimos
 
-### Requisitos
-- **Python 3.13+**
-- **Librerías:** incluidas en `requirements.txt`
-- **Jupyter Notebook** o **VS Code** con la extensión de Jupyter
+Las dos fuentes miden cosas distintas: el catálogo describe programas y la base de SENESCYT registra becas otorgadas. Por eso limpiamos cada una por separado y solo al final las cruzamos por país y nivel de estudios.
 
-### 🪜 Pasos de Ejecución
+En la limpieza quitamos duplicados, unificamos textos y fechas y tratamos los valores vacíos. Como el catálogo casi no traía números, creamos nuestras propias variables:
 
-1. **Clonar el repositorio:**
-```bash
-git clone https://github.com/fundestpuente/SIC26-Analisis-de-oportunidades-de-formacion-internacional-para-estudiantes-ecuatorianos.git
-cd SIC26-Analisis-de-oportunidades-de-formacion-internacional-para-estudiantes-ecuatorianos
+- el costo mínimo del primer año, en dólares y en salarios básicos (matrícula + fondos que exige la visa);
+- los días que faltan para el cierre de cada convocatoria;
+- un índice de accesibilidad de 0 a 100, que pondera costo (60 %), idioma (30 %) y opción virtual (10 %).
+
+Con eso respondimos 8 preguntas sobre oferta, costos, idioma, plazos y becas, y armamos 11 gráficos.
+
+## Resultados
+
+- Solo 1.178 de 3.819 programas (30,8 %) se pueden cursar sin pagar matrícula y sin saber alemán o francés.
+- "Sin matrícula" no significa gratis. Para la visa alemana hay que demostrar 11.904 euros al año, unos 13.043 USD, que equivalen a 27 salarios básicos.
+- El 37,6 % de los programas no publica su costo.
+- Las becas internacionales de SENESCYT pasaron de 4.146 en 2013 a 3 en 2022. Además, se concentraron en Pichincha, que recibió el 26,6 % de las becas teniendo el 18,2 % de la población.
+
+La Brújula pone todo esto en práctica. Por ejemplo, para un estudiante que busca una maestría en tecnología, sin pagar matrícula y en inglés:
+
+```python
+brujula(df_limpio, nivel="Maestría", solo_tecnologia=True, presupuesto_max_usd=14000)
 ```
 
-2. **Instalar dependencias:**
+De 3.819 programas quedan 130, ordenados por el índice de accesibilidad y con su enlace oficial para verificarlos.
+
+![Filtros de la Brújula](img/g8_embudo_brujula.png)
+
+## Estructura del repositorio
+
+```
+├── Brujula_Oportunidades_EC.ipynb   # notebook con todo el proceso
+├── README.md
+├── requirements.txt
+├── data/
+│   ├── README.md                    # descripción de las tablas
+│   ├── raw/                         # datos originales
+│   └── processed/                   # datos limpios y tablas de resultados
+└── img/                             # gráficos del análisis
+```
+
+## Cómo ejecutarlo
+
+En Google Colab: abrir el notebook desde GitHub (*Archivo → Abrir cuaderno → GitHub*) y ejecutar todo (*Entorno de ejecución → Ejecutar todas*).
+
+En la computadora:
+
 ```bash
 pip install -r requirements.txt
+jupyter notebook Brujula_Oportunidades_EC.ipynb
 ```
 
-3. **Abrir el notebook principal:**
-```bash
-jupyter notebook main.ipynb
-```
-o directamente desde VS Code con la extensión de Jupyter.
+Los valores externos (tipo de cambio, fondos para la visa, salario básico y fecha de referencia) están juntos en una celda al inicio del notebook, por si hay que actualizarlos.
 
----
+## Limitaciones
 
-## 📂 Estructura del Código
-```
-SIC26-Analisis-de-oportunidades-de-formacion-internacional/
-│
-├── data/
-│   ├── raw/               # Datos originales de cada fuente
-│   └── processed/         # Dataset unificado y limpio (.csv)
-│
-├── graphs/                # Gráficos generados automáticamente (.png)
-│
-├── src/                   # Funciones de limpieza, análisis y gráficos (.py)
-│
-├── main.ipynb             # Notebook principal del proyecto
-├── requirements.txt       # Dependencias del entorno
-├── .gitignore
-└── README.md
-```
+- Por ahora solo cubre Alemania, Francia y 9 convocatorias. Nos gustaría sumar España y Estados Unidos, que son los destinos donde más han estudiado los becarios ecuatorianos.
+- Campus France no publica el costo de la matrícula.
+- Los fondos para la visa son el mínimo legal, no el costo de vida real.
+- La base de SENESCYT llega hasta 2022.
 
----
+## Equipo
 
-## ✅ Herramientas Implementadas
-- **Lenguaje:** Python 3.13+
-- **Librerías principales:** `pandas`, `numpy`, `matplotlib`, `seaborn`
-- **Otras herramientas:** Jupyter Notebook / VS Code, Git + GitHub
-
----
-
-## 🌱 Impacto del Proyecto
-- **Inclusión y equidad:** reduce la brecha de información entre los estudiantes que ya conocen cómo postular al extranjero y los que no tienen orientación.
-- **Para estudiantes:** les ayuda a identificar oportunidades acordes a su perfil, idioma y presupuesto, y a planificar con tiempo según las fechas de cierre.
-- **Para universidades:** da a las áreas de relaciones internacionales y orientación académica un diagnóstico consolidado de la oferta.
-- **Escalabilidad:** el dataset puede actualizarse periódicamente y el análisis puede convertirse en un buscador o una aplicación con interfaz gráfica en módulos posteriores.
+- Danny Tiupul
+- Ivan Vargas
+- Jose Vallejos
+- Luis Ayala
+- Roberto Carlos Barrera Guaranda
