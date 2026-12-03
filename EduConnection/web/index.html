@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brújula de Oportunidades EC</title>
+  <link rel="stylesheet" href="static/styles.css">
+</head>
+<body>
+  <header class="cabecera">
+    <div class="contenedor">
+      <p class="etiqueta">Samsung Innovation Campus · Proyecto final Python</p>
+      <h1>Brújula de Oportunidades EC</h1>
+      <p class="bajada">
+        ¿Qué oportunidades internacionales son realmente accesibles para un estudiante universitario
+        ecuatoriano, y cuánto cuestan de verdad?
+      </p>
+      <nav class="menu">
+        <a href="#brujula">Brújula</a>
+        <a href="#diagnostico">Diagnóstico</a>
+        <a href="#convocatorias">Convocatorias</a>
+        <a href="#becas">Becas SENESCYT</a>
+        <a href="#conclusiones">Conclusiones</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <!-- KPIs: pregunta principal -->
+    <section class="kpis" id="kpis" aria-label="Cifras clave">
+      <article class="kpi"><span class="kpi-valor" data-k="programas">…</span><span class="kpi-texto">programas en Alemania y Francia</span></article>
+      <article class="kpi"><span class="kpi-valor" data-k="pct_sin_matricula">…</span><span class="kpi-texto">% de programas sin matrícula</span></article>
+      <article class="kpi acento"><span class="kpi-valor" data-k="sin_barreras">…</span><span class="kpi-texto">sin matrícula y solo en inglés (<span data-k="pct_sin_barreras">…</span> %)</span></article>
+      <article class="kpi naranja"><span class="kpi-valor" data-k="costo_visa_alemania_usd">…</span><span class="kpi-texto">USD mínimos del primer año en Alemania (<span data-k="costo_visa_alemania_sbu">…</span> SBU)</span></article>
+      <article class="kpi"><span class="kpi-valor" data-k="becas_internacionales">…</span><span class="kpi-texto">becas internacionales SENESCYT (2001-2022)</span></article>
+    </section>
+    <p class="nota" id="nota-referencia"></p>
+
+    <!-- BRÚJULA -->
+    <section id="brujula" class="bloque">
+      <h2>Brújula: encuentra tu programa</h2>
+      <p class="descripcion">
+        Filtra el catálogo según tu perfil: solo programas con enseñanza en inglés y ficha actualizada,
+        ordenados por índice de accesibilidad (0-100). El presupuesto compara con el costo mínimo del primer año
+        (matrícula + fondos que exige la visa).
+      </p>
+      <form id="form-brujula" class="formulario">
+        <label>Nivel
+          <select name="nivel">
+            <option value="">Todos los niveles de grado</option>
+            <option value="Maestría">Maestría</option>
+            <option value="Pregrado">Pregrado</option>
+            <option value="Doctorado">Doctorado</option>
+          </select>
+        </label>
+        <label>Presupuesto máximo del primer año (USD)
+          <input type="number" name="presupuesto" min="0" step="any" placeholder="Sin límite">
+        </label>
+        <label class="casilla">
+          <input type="checkbox" name="tecnologia"> Solo área tecnológica
+        </label>
+        <button type="submit">Buscar programas</button>
+      </form>
+      <p id="estado-brujula" class="estado"></p>
+      <div id="resultados-brujula" class="tarjetas"></div>
+    </section>
+
+    <!-- DIAGNÓSTICO -->
+    <section id="diagnostico" class="bloque">
+      <h2>Diagnóstico de la oferta</h2>
+      <p class="descripcion">Gráficas del análisis del notebook. Azul = accesible, aqua = intermedio, naranja = barrera o costo, gris = no informado.</p>
+
+      <div class="grid-2">
+        <article class="tarjeta-grafico">
+          <h3 id="t-g1">Oferta por nivel y país</h3>
+          <div id="g1"></div>
+          <div class="leyenda"><span><i class="punto azul"></i>Alemania</span><span><i class="punto naranja"></i>Francia</span></div>
+          <p class="ficha" id="f-g1"></p>
+        </article>
+        <article class="tarjeta-grafico">
+          <h3 id="t-g2">Tipo de costo por nivel (DAAD)</h3>
+          <div id="g2"></div>
+          <div class="leyenda" id="l-g2"></div>
+          <p class="ficha" id="f-g2"></p>
+        </article>
+      </div>
+
+      <div class="grid-2">
+        <article class="tarjeta-grafico">
+          <h3 id="t-g3">Matrícula de los programas que cobran</h3>
+          <div id="g3"></div>
+          <p class="ficha" id="f-g3"></p>
+        </article>
+        <article class="tarjeta-grafico">
+          <h3 id="t-g4">Costo mínimo del primer año</h3>
+          <div id="g4"></div>
+          <p class="ficha" id="f-g4"></p>
+        </article>
+      </div>
+
+      <div class="grid-2">
+        <article class="tarjeta-grafico">
+          <h3 id="t-g5">Idioma de enseñanza por país</h3>
+          <div id="g5"></div>
+          <div class="leyenda" id="l-g5"></div>
+          <p class="ficha" id="f-g5"></p>
+        </article>
+        <article class="tarjeta-grafico">
+          <h3 id="t-g6">Ciudades con más programas</h3>
+          <div id="g6"></div>
+          <p class="ficha" id="f-g6"></p>
+        </article>
+      </div>
+
+      <article class="tarjeta-grafico">
+        <h3 id="t-g8">Embudo de la Brújula: perfil de ejemplo</h3>
+        <p class="subtitulo">Maestría en tecnología, sin matrícula y solo en inglés</p>
+        <div id="g8"></div>
+        <p class="ficha" id="f-g8"></p>
+      </article>
+    </section>
+
+    <!-- CONVOCATORIAS -->
+    <section id="convocatorias" class="bloque">
+      <h2>Convocatorias con financiamiento</h2>
+      <p class="descripcion">Convocatorias verificadas en sitios oficiales. Las ventanas de postulación son cortas: revisa cuánto tiempo queda.</p>
+      <div id="lista-convocatorias" class="lista-convocatorias"></div>
+    </section>
+
+    <!-- BECAS -->
+    <section id="becas" class="bloque">
+      <h2>Becas públicas SENESCYT (2001-2022)</h2>
+      <p class="descripcion">Datos agregados y anonimizados. Sin datos personales.</p>
+      <div class="grid-2">
+        <article class="tarjeta-grafico">
+          <h3 id="t-g9">Becas firmadas por año y destino</h3>
+          <div id="g9"></div>
+          <div class="leyenda"><span><i class="punto nacional"></i>Nacional</span><span><i class="punto internacional"></i>Internacional</span></div>
+          <p class="ficha" id="f-g9"></p>
+        </article>
+        <article class="tarjeta-grafico">
+          <h3 id="t-g10">Destinos de becarios internacionales</h3>
+          <div id="g10"></div>
+          <div class="leyenda"><span><i class="punto internacional"></i>País del catálogo</span><span><i class="punto gris"></i>Otros destinos</span></div>
+          <p class="ficha" id="f-g10"></p>
+        </article>
+      </div>
+      <article class="tarjeta-grafico">
+        <h3 id="t-g11">Provincias: población frente a becas</h3>
+        <div id="g11"></div>
+        <div class="leyenda"><span><i class="punto gris"></i>% de la población (Censo 2022)</span><span><i class="punto internacional"></i>% de las becas</span></div>
+        <p class="ficha" id="f-g11"></p>
+      </article>
+    </section>
+    </main>
+
+  <footer class="pie">
+    <div class="contenedor">Brújula de Oportunidades EC</div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
